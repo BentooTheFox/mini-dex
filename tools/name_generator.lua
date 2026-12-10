@@ -455,9 +455,6 @@ local nicks = {
     "tremvox", "solvani", "nexaro", "velzino", "drakko"
 }
 
-
-
-
 function capitalize(texto)
     local fst_char = string.sub(texto, 1, 1)
     return string.upper(fst_char) .. string.sub(texto, 2, #texto)

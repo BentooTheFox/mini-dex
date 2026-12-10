@@ -1,90 +1,142 @@
-local __export__ = {}
+local Criatura = {}
+Criatura.__index = Criatura
 
---- # Criatura
---- Objeto representando uma criatura da mini dex
----
---- ---
---- - `nome`: str -> Nome do bicho/Apelido
----
---- - `descricao`: str -> Descrição mais detalhada da criatura
----
---- - `especie`: str -> Nome cientifico/Nome original
----
---- - `idade`: int -> Idade do bicho
----
---- - `habitat`: str -> Habitat natural/Local de vivência
----
---- - `elemento_magico`: str -> Poder do bicho
----
---- - `raridade` : str -> Nível de raridade
----
---- - `tipo_de_corpo` : str -> Comportamento do corpo do bicho:
----
----     _Logia_: o corpo da criatura pode se tranformar no material do seu elemento mágico, sendo totalmente imune a ataques do mesmo tipo que seu elemento mágico.
----
----     _Zoan_: a criatura possui uma transformação monstruosa dentro de si. Corpo normal, mas com características que remetem à forma final da criatura.
----
----     _Paramecia_: o corpo da criatura é normal e é apenas parcialmente imune a ataques do mesmo tipo que seu elemento mágico.
----
-__export__.Criatura = { -- RPG + One Piece??? kkkkkkkkkkkk wtf!?!?
-    nome = "",
-    descricao = "",
-    especie = "",
-    idade = 0,
-    habitat = "",
-    elemento_magico = "",
-    raridade = "",
-    tipo_de_corpo = ""
+HABITATS = {
+    "Matas fechadas e bosques.",                   -- ["Forest"]        =
+    "Oceanos e águas profundas.",                  -- ["Sea"]           =
+    "Cidades, prédios e usinas.",                  -- ["Urban"]         =
+    "Interior de cavernas e túneis.",              -- ["Cave"]          =
+    "Rios, lagos, praias e pântanos.",             -- ["Water's-edge"]  =
+    "Planícies e campos abertos de grama.",        -- ["Grassland"]     =
+    "Terrenos elevados e encostas rochosas.",      -- ["Mountain"]      =
+    "Regiões áridas, desérticas ou irregulares.",  -- ["Rough-terrain"] =
+    "Locais desconhecidos ou extremamente raros.", -- ["Rare"]          =
+}
+
+RARIDADE = {
+    "Comum",
+    "Raro",
+    "Épico",
+    "Mítico",
+    "Lendário"
+}
+
+ELEMENTOS = {
+    "Luz",
+    "Ar",
+    "Fogo",
+    "Água",
+    "Terra",
+    "Escuridão",
+    "Normal",
+    "Desconhecido/Misto"
+}
+
+TIPOS_DE_CORPOS = { "Zoan", "Paramecia", "Logia" }
+
+__padroes__ = {
+    nome = "Bentoo",
+    especie = "Cosmo Vulpes Ranger",
+    habitat = HABITATS[9],
+    raridade = RARIDADE[5],
+    descricao = "Sem Descrição",
+    tipo_de_corpo = "Paramecia",
+    elemento_magico = ELEMENTOS[8],
 }
 
 
+function Criatura.new(caracteristicas)
+    local self = setmetatable({}, Criatura)
+    -- chave = atributo_necessario_para_formar_o_bicho
+    if not caracteristicas then
+        caracteristicas = {}
+    end
 
---- # Habitats
----
---- Tabela representando um dicionário
---- contendo os 9 habitats
-__export__.habitats = { -- Pokémon FR kkkkkkkk
-    ["Grassland"]     = "Planícies e campos abertos de grama.",
-    ["Forest"]        = "Matas fechadas e bosques.",
-    ["Water's-edge"]  = "Rios, lagos, praias e pântanos.",
-    ["Sea"]           = "Oceanos e águas profundas.",
-    ["Cave"]          = "Interior de cavernas e túneis.",
-    ["Mountain"]      = "Terrenos elevados e encostas rochosas.",
-    ["Rough-terrain"] = "Regiões áridas, desérticas ou irregulares.",
-    ["Urban"]         = "Cidades, prédios e usinas.",
-    ["Rare"]          = "Locais desconhecidos ou extremamente raros."
-}
+    for chave, valor_padrao in pairs(__padroes__) do
+        self[chave] = caracteristicas[chave] or valor_padrao
+    end
 
+    return self
+end
 
---- # Raridade
----
---- `COMUM` --> Facilmente encontrado em quase todo lugar nas redondezas do próprio habitat.
----
---- `RARO` --> Medianamente facil encontrado, mas em determinados lugares.
----
---- `EPICO` --> Força fora do comum, difícil de ser encontrado fora de seus próprios habitats.
----
---- `MÍTICO` --> Muitas vezes parecem quase irreais ou difíceis de acreditar mesmo para quem os vê, com poucos registros no mundo.
----
---- `LENDÁRIO` --> Entidades ancestrais de força extraordinária e difícil captura.
----
---- -------
---- **Mítico vs. Lendário**
---- _Lendários_ costumam fazer parte da história principal ou
---- de áreas exploráveis do jogo, enquanto _Míticos_ dependem de eventos ou
---- condições especiais.
----
-__export__.raridade = { -- Clash Royale + Pokémon
-    "Comum",            -- Facilmente encontrado em quase todo lugar nas redondezas do próprio habitat.",
-    "Raro",             -- Medianamente facil encontrado, mas em determinados lugares.",
-    "Épico",            -- Força fora do comum, difícil de ser encontrado fora de seus próprios habitats.",
-    "Mítico",           -- Muitas vezes parecem quase irreais ou difíceis de acreditar mesmo para quem os vê, com poucos registros no mundo.",
-    "Lendário"          -- Entidades ancestrais de força extraordinária e difícil captura."
-}
+function Criatura:imprimir_detalhes_da_criatura()
+    local BANNER = [[
+--- 👹 CRIATURA MISTERIOSA 🦊 ---
+| Nome: %s
+| Espécie: %s
+| Tipo de Corpo: %s
+| Elemento Mágico: %s
+| Raridade: %s
+| Habitat: %s
+| Descrição: %s
 
-__export__.elementos_magicos = { "Ar", "Fogo", "Terra", "Luz", "Escuridão", "Água" } -- Magic Rampage kkkkkkkk
+]]
+    print(string.format(
+        BANNER,
+        self.nome,
+        self.especie,
+        self.tipo_de_corpo,
+        self.elemento_magico,
+        self.raridade,
+        self.habitat,
+        self.descricao
+    ))
+end
 
+function Criatura.criar_manualmente()
+    print("-- Se quiser que algum atributo seja o PADRÃO, deixe em branco. --")
+    local __criatura_do_mano__ = {}
 
+    local atributos_limitados = {
+        habitat = HABITATS,
+        raridade = RARIDADE,
+        elemento_magico = ELEMENTOS,
+        tipo_de_corpo   = TIPOS_DE_CORPOS
+    }
 
+    for chave, _ in pairs(__padroes__) do
+        local limite_de_opcoes = false
+        local usr;
 
-return __export__
+        ::usr_start::
+        os.execute("cls")
+
+        if atributos_limitados[chave] ~= nil then
+            print("--- Possibilidades:")
+            limite_de_opcoes = true
+            for guigaz, o_goat in pairs(atributos_limitados[chave]) do
+                print(string.format("| %s", guigaz), o_goat)
+                end
+            print()
+
+        else
+            limite_de_opcoes = false
+            end
+
+        io.write(string.format("Me diga o(a) %q da sua Criatura: ", chave))
+        usr = io.read()
+
+        if limite_de_opcoes then
+
+            usr = atributos_limitados[chave][tonumber(usr)]
+
+            if usr == nil or usr == "" then
+                print("Resposta inválida, bro. Selecione um número dali e apenas dali.")
+                io.read()
+                goto usr_start
+                end    
+
+            end
+
+        if usr == "" or usr == nil then
+            usr = __padroes__[chave]
+            end
+
+        __criatura_do_mano__[chave] = usr
+
+    end
+
+    return Criatura.new(__criatura_do_mano__)
+end
+
+return Criatura
