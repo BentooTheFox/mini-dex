@@ -50,11 +50,11 @@ function Criatura.new(caracteristicas)
     -- chave = atributo_necessario_para_formar_o_bicho
     if not caracteristicas then
         caracteristicas = {}
-    end
+        end
 
     for chave, valor_padrao in pairs(__padroes__) do
         self[chave] = caracteristicas[chave] or valor_padrao
-    end
+        end
 
     return self
 end
@@ -94,6 +94,7 @@ function Criatura.criar_manualmente()
         tipo_de_corpo   = TIPOS_DE_CORPOS
     }
 
+    ::__init_creation_process__::
     for chave, _ in pairs(__padroes__) do
         local limite_de_opcoes = false
         local usr;
@@ -136,7 +137,21 @@ function Criatura.criar_manualmente()
 
     end
 
-    return Criatura.new(__criatura_do_mano__)
+    __criatura_do_mano__ = Criatura.new(__criatura_do_mano__)
+
+    Criatura.imprimir_detalhes_da_criatura(
+        __criatura_do_mano__
+    )
+    
+    print("\nSua criação te agrada, jovem?");
+    usr = io.read() or "y"
+
+    for _, k in pairs({"sim","","s","yes","y"}) do
+        if usr == k then usr = true end
+    end
+    if usr == true then return __criatura_do_mano__
+    else goto __init_creation_process__ end
+
 end
 
 return Criatura
